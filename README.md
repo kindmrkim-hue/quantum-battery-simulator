@@ -1,2 +1,61 @@
-# quantum-battery-simulator
-Windows desktop simulator for configurable battery charge/discharge experiments (conceptual equivalent-circuit model).
+# Quantum Battery Lab
+
+Windows용 양자배터리 충·방전 **가상 실험기**입니다. 전류, SOC 범위, 내부저항, 주변 온도와 반복 횟수를 바꿔 SOC·단자전압 변화를 확인하고 CSV 로그로 저장합니다.
+
+> **모델 범위:** 특허의 상세 구조, 제조 조건, 실측 데이터가 제공되지 않아 일반 OCV–내부저항 등가회로와 단순 열평형으로 만든 개념 검토용 모델입니다. 양자배터리 효과, 특허 청구항, 실제 셀 성능·안전성을 입증하거나 예측하지 않습니다. 실측값으로 모델을 보정해야 합니다.
+
+## 화면 미리보기
+
+![시뮬레이터 실행 결과](assets/simulator-result.svg)
+
+## 주요 기능
+
+- 설정 SOC 상한까지 충전 후 하한까지 방전하는 반복 사이클
+- SOC·단자전압 추이, 추정 충전 에너지·최고 온도·총 시간 표시
+- 용량, 충·방전 전류, SOC 한계, 내부 저항, 주변 온도, 시간 해상도 조정
+- 결과 CSV 저장 및 `data/sample_config.json` 재현 가능한 입력
+
+## 실행 방법
+
+- Windows 10/11, Python 3.10 이상
+- 외부 패키지 없음 (Tkinter는 Python 기본 구성요소)
+
+```powershell
+cd quantum-battery-simulator
+python app.py
+```
+
+화면에서 **시뮬레이션 실행**을 누르고 조건을 변경합니다. 결과 저장 버튼에서 CSV 경로를 고릅니다. 초기 조건은 `data/sample_config.json`에서 바꿀 수 있습니다.
+
+## 모델 요약
+
+- 개방전압: `Voc = 3.0 + 1.2 × SOC` (예시 근사식)
+- 단자전압: `V = Voc + I × R` (방전 전류는 음수)
+- SOC: 충전 효율 96%, 방전 효율 94%를 가정하고 고정 시간 간격으로 적분
+- 온도: `I²R` 발열과 선형 열손실을 단순 반영
+
+모든 식과 상수는 샘플 구동용 가정값이며 특허 데이터가 아닙니다. 실측값을 확보하면 `simulator.py`의 `BatteryConfig` 및 모델 식을 보정해야 합니다.
+
+## 저장소 구성
+
+```text
+app.py                       Tkinter GUI와 그래프
+simulator.py                 모델, 적분, CSV 저장
+requirements.txt             외부 패키지 목록 (없음)
+data/sample_config.json      샘플 입력 조건
+data/sample_run_preview.csv  예시 로그
+assets/simulator-result.svg  결과 화면
+presentation/발표자료.pptx   프로젝트 발표자료
+```
+
+## 핵심 프롬프트와 디버깅
+
+**핵심 프롬프트:** “Windows에서 바로 실행되는 양자배터리 충·방전 GUI를 만든다. 용량·전류·SOC 한계·저항·온도·사이클을 입력받고 SOC/전압 변화를 계산해 화면과 CSV로 제공한다. 특허 실측값이 없으므로 기본값과 모델 가정을 명시하고 특허 성능으로 주장하지 않는다.”
+
+**문제 해결:** 특허 고유 원리를 임의로 꾸며낼 위험을 피하고 범용 등가회로 가상 모델로 범위를 제한했습니다. SOC 상·하한 도달 시 충전/방전 상태를 전환하고 입력 범위를 실행 전에 확인합니다. 열은 저항 발열과 주변 열손실을 단순 계산합니다. CSV는 Excel 호환 UTF-8 BOM 인코딩을 사용합니다.
+
+## 발표자료
+
+`presentation/발표자료.pptx` (8장)에 기획 의도, 시스템 구조, 모델, 실행 화면, LLM 활용·디버깅, 한계와 다음 단계를 담았습니다.
+
+
