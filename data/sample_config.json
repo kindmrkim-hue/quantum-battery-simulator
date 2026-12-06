@@ -1,0 +1,6 @@
+{
+ "capacity_ah":5.0,"charge_current_a":2.0,"discharge_current_a":2.0,
+ "soc_min":0.1,"soc_max":0.95,"internal_resistance_ohm":0.04,
+ "ambient_c":25.0,"thermal_capacity_j_per_c":900.0,
+ "thermal_conductance_w_per_c":1.5,"cycles":2,"step_minutes":1.0
+}

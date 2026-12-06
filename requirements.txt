@@ -1,0 +1,2 @@
+# GUI uses Python standard library only (Tkinter, csv, json, math).
+# No external packages are required.
